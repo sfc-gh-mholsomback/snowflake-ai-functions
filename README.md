@@ -54,6 +54,11 @@ Each lab is designed to take about 15 minutes.
 ```
 HOLs/
 ├── README.md              # This file: the series and the standards shared by all labs
+├── media/                  # Shared media used across labs
+│   ├── images/             # Reusable images, grouped by subject
+│   ├── audio/              # Reusable audio files
+│   ├── video/              # Reusable video files
+│   └── PROVENANCE.md       # Source and license information
 ├── _template/             # Copy this folder to start a new lab
 │   ├── setup.sql
 │   ├── lab.sql
@@ -68,6 +73,7 @@ HOLs/
 
 Lab folder names use lowercase kebab-case and start with the function name, for example `ai-similarity-record-matching`.
 
+Each lab can use reusable media from `media/images/`, `media/audio/`, and `media/video/`. Keep media used by only one lab in that lab's local `data/` folder. Record the source, author, and license for shared media in `media/PROVENANCE.md`.
 ## Non-production use only
 
 > **Run these labs only in a non-production environment**, such as a trial, sandbox, or development account. Labs create and drop objects and are not designed or reviewed for production use.
