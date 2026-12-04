@@ -44,7 +44,7 @@ Each first-party record then gets a decision based on its score: accept the matc
 
 ## Shared media
 
-The reusable images for this lab are in the repository's shared `media/images/` folders. The image provenance is documented in [`media/PROVENANCE.md`](../media/PROVENANCE.md). Lab-specific audio, video, or document files should stay in this lab's local `data/` folder.
+The images for this lab are in the repository's root `media/images/` folders. The source and license for each file are documented in [`media/PROVENANCE.md`](../media/PROVENANCE.md).
 
 ## Prerequisites
 

@@ -73,7 +73,8 @@ HOLs/
 
 Lab folder names use lowercase kebab-case and start with the function name, for example `ai-similarity-record-matching`.
 
-Each lab can use reusable media from `media/images/`, `media/audio/`, and `media/video/`. Keep media used by only one lab in that lab's local `data/` folder. Record the source, author, and license for shared media in `media/PROVENANCE.md`.
+All media for the labs lives in the root `media/` folder: images in `media/images/`, audio in `media/audio/`, and video in `media/video/`. Lab folders do not contain media files. Record the source, author, and license for every media file in `media/PROVENANCE.md`.
+
 ## Non-production use only
 
 > **Run these labs only in a non-production environment**, such as a trial, sandbox, or development account. Labs create and drop objects and are not designed or reviewed for production use.
