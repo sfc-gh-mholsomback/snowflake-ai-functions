@@ -190,7 +190,7 @@ FROM TABLE(GENERATOR(ROWCOUNT => 100000));
 
 Guidelines:
 
-- Keep data small enough to run on an `X-SMALL` warehouse in under a minute. AI function calls are billed per use, so keep row counts low and note the cost in the lab.
+- Keep data small enough to run on an `X-SMALL` warehouse in under a minute.
 - Prefix lab tables with `lab_` or use a clear domain name so they are easy to identify.
 - Do not use real customer or personal data.
 

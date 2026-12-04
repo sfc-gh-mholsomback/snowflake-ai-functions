@@ -46,10 +46,6 @@ This lab does not require `ACCOUNTADMIN`, `SECURITYADMIN`, or `ORGADMIN`. Run it
 - `USAGE` on a warehouse
 - <Any additional privilege, and why it is needed>
 
-## Cost note
-
-<Which features are billed, what the lab runs, and where to check usage. Remove this section if the lab has no notable cost.>
-
 ## Estimated time
 
 <N> minutes

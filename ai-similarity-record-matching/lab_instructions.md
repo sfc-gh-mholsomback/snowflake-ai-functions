@@ -25,7 +25,6 @@ Each first-party record then gets a decision based on its score: accept the matc
 | Building the text to compare: concatenating several fields into one string so name, company, and city all contribute to the score | Step 5 |
 | Candidate selection: comparing every unmatched first-party record to every unmatched third-party profile with a cross join, then keeping the top-scoring profile per first-party record with `QUALIFY ROW_NUMBER()` | Step 5 |
 | Score thresholds and a review band: separating automatic matches, matches a person should confirm, and non-matches | Steps 6 and 7 |
-| Cost awareness: a cross join grows with the product of the two table sizes, and `AI_SIMILARITY` usage is billed as AI_EMBED | Cost note |
 
 ## What you will learn
 
@@ -60,10 +59,6 @@ This lab does not require `ACCOUNTADMIN`, `SECURITYADMIN`, or `ORGADMIN`. Run it
 - `CREATE TABLE` on the target schema
 - `USAGE` on a warehouse
 - `SNOWFLAKE.CORTEX_USER` database role, for calling `AI_SIMILARITY`
-
-## Cost note
-
-`AI_SIMILARITY` is billed as AI_EMBED usage. Pass 2 compares up to 8 unmatched first-party records against up to 8 unmatched third-party profiles, so the lab makes at most 64 comparisons. Check `SNOWFLAKE.ACCOUNT_USAGE.CORTEX_FUNCTIONS_USAGE_HISTORY` if you run it against larger tables, because a cross join grows with the product of the two table sizes.
 
 ## Estimated time
 
