@@ -1,0 +1,18 @@
+# Local secrets and connection config
+.env
+*.env
+*.pem
+*.p8
+*.key
+credentials*
+config.toml
+
+# Python / notebooks
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
