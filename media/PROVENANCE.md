@@ -1,6 +1,8 @@
-# Image provenance
+# Media provenance
 
-Every image in this folder must be public domain. Fill in one row per file before committing. If you cannot document a file's source and license, remove the file.
+Every file in the `media/` folder must have a documented source and a license that allows its use in these labs. Images must be public domain. Video may be public domain or under a free-to-use license, such as the Pexels License. Fill in one row per file before committing. If you cannot document a file's source and license, remove the file.
+
+## Images
 
 | File | Subject | Source URL | Author or creator | License or public-domain basis | Date accessed |
 | --- | --- | --- | --- | --- | --- |
@@ -26,3 +28,24 @@ Every image in this folder must be public domain. Fill in one row per file befor
 | GreatDane5.jpg | Great Dane | https://commons.wikimedia.org/wiki/File:Grand_danois_(dogue_allemand)_-_juillet_2026_01.jpg | Gabriel from92 | CC0 1.0 Universal Public Domain Dedication. Local file is 1,920 × 1,440; the page's original is 8,160 × 6,120. | 2026-12-04 |
 
 **License or public-domain basis** should name the reason the image is public domain, for example "US government work", "copyright expired", or "CC0 dedication". Use the license's name as the source states it.
+
+## Video
+
+Source URLs are the download URLs recorded in each file's download metadata. Files were renamed with a leading label word; the rest of each name is the downloaded file name.
+
+| File | Subject | Source URL | Author or creator | License | Date accessed |
+| --- | --- | --- | --- | --- | --- |
+| afraid_8458632-sd_506_960_25fps.mp4 | Mood clip, search term "afraid" | https://videos.pexels.com/video-files/8458632/8458632-sd_506_960_25fps.mp4 | MART PRODUCTION | Pexels License | 2026-12-04 |
+| afraid_8628054-sd_540_960_25fps.mp4 | Mood clip, search term "afraid" | https://videos.pexels.com/video-files/8628054/8628054-sd_540_960_25fps.mp4 | Pavel Danilyuk | Pexels License | 2026-12-04 |
+| happy_6706805-sd_540_960_25fps.mp4 | Mood clip, search term "happy" | https://videos.pexels.com/video-files/6706805/6706805-sd_540_960_25fps.mp4 | Mikhail Nilov | Pexels License | 2026-12-04 |
+| happy_7327403-sd_640_360_25fps.mp4 | Mood clip, search term "happy" | https://videos.pexels.com/video-files/7327403/7327403-sd_640_360_25fps.mp4 | KoolShooters | Pexels License | 2026-12-04 |
+| jetski_12271234-sd_640_360_25fps.mp4 | Jet ski | https://videos.pexels.com/video-files/12271234/12271234-sd_640_360_25fps.mp4 | utopia 36 | Pexels License | 2026-12-04 |
+| kiteboarding_16124008-sd_540_960_30fps.mp4 | Kiteboarding | https://videos.pexels.com/video-files/16124008/16124008-sd_540_960_30fps.mp4 | JMarc Sire | Pexels License | 2026-12-04 |
+| sad_6381027-sd_540_960_24fps.mp4 | Mood clip, search term "sad" | https://videos.pexels.com/video-files/6381027/6381027-sd_540_960_24fps.mp4 | Liza Summer | Pexels License | 2026-12-04 |
+| sad_6670419-sd_540_960_30fps.mp4 | Mood clip, search term "sad" | https://videos.pexels.com/video-files/6670419/6670419-sd_540_960_30fps.mp4 | RDNE Stock project | Pexels License | 2026-12-04 |
+| sailing_14625712_540_960_30fps.mp4 | Sailing | https://videos.pexels.com/video-files/34519839/14625712_540_960_30fps.mp4 | Teju | Pexels License | 2026-12-04 |
+| surfing_8494850-sd_960_506_24fps.mp4 | Surfing | https://videos.pexels.com/video-files/8494850/8494850-sd_960_506_24fps.mp4 | ArtHouse Studio | Pexels License | 2026-12-04 |
+| tired_9063799-sd_960_506_25fps.mp4 | Mood clip, search term "tired" | https://videos.pexels.com/video-files/9063799/9063799-sd_960_506_25fps.mp4 | cottonbro studio | Pexels License | 2026-12-04 |
+| windsurfing_12795115-sd_640_360_25fps.mp4 | Windsurfing | https://videos.pexels.com/video-files/12795115/12795115-sd_640_360_25fps.mp4 | Enrico Smeraldi | Pexels License | 2026-12-04 |
+
+The [Pexels License](https://www.pexels.com/license/) allows free use and modification without attribution. It does not allow selling unaltered copies, or showing identifiable people in a bad light or in a way that is offensive.
