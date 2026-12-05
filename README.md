@@ -1,6 +1,6 @@
 # Snowflake AI Functions Hands-On Labs
 
-A lab series that covers the Snowflake AI functions one at a time. Each lab focuses on a single function, takes about 15 minutes, and runs in your own Snowflake account with synthetic data that the lab generates for you. Every lab is self-contained, so you can run them in any order.
+A lab series that covers the Snowflake AI functions one at a time. Each lab focuses on a single function, takes about 15 minutes, and runs in your own Snowflake account with synthetic data that the lab generates for you. Labs that work with images, audio, or video use files from the repository's `media/` folder, which you upload to a stage during setup. Every lab is self-contained, so you can run them in any order.
 
 ## The lab series
 
@@ -9,8 +9,8 @@ Each lab teaches one AI function through a short, realistic exercise. The functi
 | Function | What it does | Lab | Status |
 | --- | --- | --- | --- |
 | [`AI_SIMILARITY`](https://docs.snowflake.com/en/sql-reference/functions/ai_similarity) | Calculates the embedding similarity between two inputs | [`ai-similarity-record-matching`](ai-similarity-record-matching/lab_instructions.md) | Available |
-| [`AI_COMPLETE`](https://docs.snowflake.com/en/sql-reference/functions/ai_complete) | Generates a completion for a text string or image using a selected LLM | | Planned |
-| [`AI_CLASSIFY`](https://docs.snowflake.com/en/sql-reference/functions/ai_classify) | Classifies text or images into user-defined categories | | Planned |
+| [`AI_COMPLETE`](https://docs.snowflake.com/en/sql-reference/functions/ai_complete) | Generates a completion for a text string or image using a selected LLM | [`ai-complete`](ai-complete/lab_instructions.md) | Available |
+| [`AI_CLASSIFY`](https://docs.snowflake.com/en/sql-reference/functions/ai_classify) | Classifies text or images into user-defined categories | [`ai-classify`](ai-classify/lab_instructions.md) | Available |
 | [`AI_FILTER`](https://docs.snowflake.com/en/sql-reference/functions/ai_filter) | Returns True or False for a text or image input, so you can filter in `SELECT`, `WHERE`, or `JOIN ... ON` | | Planned |
 | [`AI_AGG`](https://docs.snowflake.com/en/sql-reference/functions/ai_agg) | Aggregates a text column and returns insights across rows from a prompt | | Planned |
 | [`AI_EMBED`](https://docs.snowflake.com/en/sql-reference/functions/ai_embed) | Generates an embedding vector for text or an image | | Planned |
@@ -176,7 +176,7 @@ USE SCHEMA IDENTIFIER($lab_fqn);
 
 ## Generating data
 
-Labs generate synthetic data with SQL so no files need to be loaded. Use `GENERATOR`, `SEQ4()`, and `UNIFORM()` with a fixed seed so results are repeatable. Use a different seed for each column, otherwise columns will be correlated. Small hand-written `INSERT` statements are also fine when the lab depends on specific example records.
+Labs generate synthetic data with SQL, so text data needs no files. Use `GENERATOR`, `SEQ4()`, and `UNIFORM()` with a fixed seed so results are repeatable. Use a different seed for each column, otherwise columns will be correlated. Small hand-written `INSERT` statements are also fine when the lab depends on specific example records. Labs that need images, audio, or video use files from `media/`; `setup.sql` creates the stage, and the lab instructions explain how to upload the files.
 
 ```sql
 CREATE OR REPLACE TABLE lab_orders AS
