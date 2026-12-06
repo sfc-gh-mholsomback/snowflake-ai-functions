@@ -1,17 +1,17 @@
 -- Lab setup. Edit the variables, then run the whole script.
 
 -- 1. Variables
-SET lab_database = 'HOL_AI_COMPLETE';    -- database to create, or an existing database
-SET lab_schema = 'AI_COMPLETE_LAB';      -- schema to create, or an existing schema
+SET lab_database = 'HOL_AI_FUNCTIONS';   -- shared database for all labs, or an existing database
+SET lab_schema = 'AI_COMPLETE';          -- this lab's schema
 -- To use a warehouse other than your default, uncomment the next line and assign
 -- the warehouse here, or set the warehouse manually before you run this script.
 -- SET lab_warehouse = 'MY_WAREHOUSE';
-SET create_lab_database = TRUE;          -- TRUE = create the database and schema; FALSE = use an existing schema
+SET create_lab_database = TRUE;          -- TRUE = create the database if it does not exist; FALSE = use an existing database
 
 -- 2. Context
 -- USE WAREHOUSE IDENTIFIER($lab_warehouse);   -- uncomment together with lab_warehouse above
 
--- 3. Database and schema
+-- 3. Database, schema, and shared media
 SET lab_fqn = $lab_database || '.' || $lab_schema;
 
 EXECUTE IMMEDIATE $$
@@ -20,6 +20,13 @@ BEGIN
     EXECUTE IMMEDIATE 'CREATE DATABASE IF NOT EXISTS ' || $lab_database;
   END IF;
   EXECUTE IMMEDIATE 'CREATE SCHEMA IF NOT EXISTS ' || $lab_fqn;
+
+  -- All labs share one MEDIA schema and one FILES stage, so the files are uploaded once.
+  -- AI functions read files from a stage with server-side encryption, and the
+  -- directory table lists the files.
+  EXECUTE IMMEDIATE 'CREATE SCHEMA IF NOT EXISTS ' || $lab_database || '.MEDIA';
+  EXECUTE IMMEDIATE 'CREATE STAGE IF NOT EXISTS ' || $lab_database || '.MEDIA.FILES '
+    || 'DIRECTORY = (ENABLE = TRUE) ENCRYPTION = (TYPE = ''SNOWFLAKE_SSE'')';
 END;
 $$;
 
@@ -37,12 +44,8 @@ INSERT INTO watersports VALUES
     ('Surfing'),
     ('Windsurfing');
 
--- 5. Exercise 2 objects: stage and clip lists for the media exercise
--- AI_COMPLETE reads files from a stage with server-side encryption.
--- The directory table lets you list the uploaded files.
-CREATE STAGE IF NOT EXISTS clips
-    DIRECTORY = (ENABLE = TRUE)
-    ENCRYPTION = (TYPE = 'SNOWFLAKE_SSE');
+-- 5. Exercise 2 data: clip lists for the media exercise.
+-- The clips themselves are in the video/ folder of the shared MEDIA.FILES stage.
 
 CREATE OR REPLACE TABLE sport_clips (
     file_name VARCHAR,
@@ -87,4 +90,4 @@ INSERT INTO ad_complaints VALUES
     (8, 'The invoice shows a CPM higher than the rate in our signed agreement.'),
     (9, 'The same people are seeing our ad twenty times a day even though we set a frequency cap.');
 
--- Setup ends here. Upload the clips to the CLIPS stage, then continue with lab.sql.
+-- Setup ends here. Upload the clips to the video/ folder of the MEDIA.FILES stage if they are not there yet, then continue with lab.sql.

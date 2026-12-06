@@ -41,8 +41,8 @@ Reference: [<Feature or function name>](<link to the Snowflake documentation pag
 
 This lab does not require `ACCOUNTADMIN`, `SECURITYADMIN`, or `ORGADMIN`. Run it with a role that has:
 
-- `CREATE DATABASE` on the account (only if you set `create_lab_database = TRUE`), or `USAGE` on the existing database and schema
-- `CREATE TABLE` on the target schema (list every other object type this lab creates)
+- `CREATE DATABASE` on the account (only if you set `create_lab_database = TRUE`), or `USAGE` and `CREATE SCHEMA` on the existing database
+- `CREATE TABLE` on the lab's schema (list every other object type this lab creates)
 - `USAGE` on a warehouse
 - <Any additional privilege, and why it is needed>
 
@@ -54,25 +54,25 @@ This lab does not require `ACCOUNTADMIN`, `SECURITYADMIN`, or `ORGADMIN`. Run it
 
 ### Set the context
 
-The lab runs in a database and schema that `setup.sql` creates for you. By default these are:
+The lab runs in its own schema in the shared `HOL_AI_FUNCTIONS` database, which every lab in the series uses. `setup.sql` creates the database if it does not exist, and creates the lab's schema. By default these are:
 
 | Variable | Default | Used in |
 | --- | --- | --- |
 | `lab_warehouse` | Commented out. The lab uses your default warehouse. | `setup.sql`, `lab.sql` |
-| `lab_database` | `MY_DATABASE` (replace it with a name for this lab) | `setup.sql`, `lab.sql`, `teardown.sql` |
-| `lab_schema` | `MY_LAB_SCHEMA` (replace it with a name for this lab) | `setup.sql`, `lab.sql`, `teardown.sql` |
+| `lab_database` | `HOL_AI_FUNCTIONS` | `setup.sql`, `lab.sql`, `teardown.sql` |
+| `lab_schema` | `MY_LAB_SCHEMA` (replace it with the function name, for example `AI_CLASSIFY`) | `setup.sql`, `lab.sql`, `teardown.sql` |
 | `create_lab_database` | `TRUE` | `setup.sql` |
+| `delete_lab_schema` | `FALSE` | `teardown.sql` |
 | `delete_lab_database` | `FALSE` | `teardown.sql` |
 
-Replace `MY_DATABASE` and `MY_LAB_SCHEMA` in all three files with the names this lab uses by default. If you do not want to use your default warehouse, either set the warehouse manually before you run each file, or uncomment the `SET lab_warehouse` and `USE WAREHOUSE` lines in `setup.sql` and `lab.sql` and assign the warehouse there.
+Replace `MY_LAB_SCHEMA` in all three files with the schema this lab uses by default. If you do not want to use your default warehouse, either set the warehouse manually before you run each file, or uncomment the `SET lab_warehouse` and `USE WAREHOUSE` lines in `setup.sql` and `lab.sql` and assign the warehouse there.
 
-If you want to use an existing database and schema instead, update the three files as follows:
+If you want to use an existing database instead, update the three files as follows:
 
-1. In `setup.sql`, set `lab_database` and `lab_schema` to your existing database and schema, and set `create_lab_database` to `FALSE`.
-2. In `lab.sql`, set `lab_database` and `lab_schema` to the same values.
-3. In `teardown.sql`, set `lab_database` and `lab_schema` to the same values. Leave `delete_lab_database` as `FALSE` unless you explicitly want to delete the lab database.
+1. In `setup.sql`, set `lab_database` to your existing database, and set `create_lab_database` to `FALSE`.
+2. In `lab.sql` and `teardown.sql`, set `lab_database` to the same value.
 
-With `create_lab_database = FALSE`, setup creates the schema if it does not exist. By default, teardown drops only the objects this lab created. Change `delete_lab_database` to `TRUE` only when you explicitly want teardown to delete the database named by `lab_database`.
+Setup creates the lab's schema if it does not exist. By default, teardown drops only the objects this lab created.
 
 ### Run `setup.sql`
 
@@ -83,6 +83,13 @@ snowsql -c <connection> -f setup.sql
 ```
 
 <Describe what setup.sql creates. It should create only the source data and objects required before the lab passes run.>
+
+<!-- For labs that use images, audio, or video, add this section. -->
+### Upload the shared media
+
+Labs that use images, audio, or video read them from one stage, `MEDIA.FILES`, in the same database. `setup.sql` creates the `MEDIA` schema and the stage if they do not exist, so the files only need to be uploaded once, by the first lab that uses them.
+
+<Add the upload steps for the folder this lab uses, with a `LIST` check so users can skip the upload when the files are already on the stage.>
 
 Then open `lab.sql` and run each step in order. The steps below match the step numbers in that file.
 
@@ -100,7 +107,7 @@ Confirm the values at the top of `lab.sql` match the ones you used in `setup.sql
 
 ## Clean up
 
-Run `teardown.sql` with the same `lab_database` and `lab_schema` values you used in `setup.sql`. It drops only the lab objects by default. Change `delete_lab_database` to `TRUE` only if you explicitly want to delete the database.
+Run `teardown.sql` with the same `lab_database` and `lab_schema` values you used in `setup.sql`. By default it drops only the objects this lab created, and keeps the shared `MEDIA` schema and the other labs. Set `delete_lab_schema` to `TRUE` to delete this lab's schema. Set `delete_lab_database` to `TRUE` only if you want to delete the whole database, including every lab and the shared media.
 
 ## Next steps
 

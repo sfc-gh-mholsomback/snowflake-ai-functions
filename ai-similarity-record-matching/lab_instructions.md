@@ -41,10 +41,6 @@ Each first-party record then gets a decision based on its score: accept the matc
 | `teardown.sql` | Removes everything the lab created |
 | `lab_instructions.md` | This file |
 
-## Shared media
-
-The images for this lab are in the repository's root `media/images/` folders. The source and license for each file are documented in [`media/PROVENANCE.md`](../media/PROVENANCE.md).
-
 ## Prerequisites
 
 - A Snowflake account for non-production use
@@ -55,8 +51,8 @@ The images for this lab are in the repository's root `media/images/` folders. Th
 
 This lab does not require `ACCOUNTADMIN`, `SECURITYADMIN`, or `ORGADMIN`. Run it with a role that has:
 
-- `CREATE DATABASE` on the account (only if you set `create_lab_database = TRUE`), or `USAGE` on the existing database and schema
-- `CREATE TABLE` on the target schema
+- `CREATE DATABASE` on the account (only if you set `create_lab_database = TRUE`), or `USAGE` and `CREATE SCHEMA` on the existing database
+- `CREATE TABLE` on the lab's schema
 - `USAGE` on a warehouse
 - `SNOWFLAKE.CORTEX_USER` database role, for calling `AI_SIMILARITY`
 
@@ -68,25 +64,25 @@ This lab does not require `ACCOUNTADMIN`, `SECURITYADMIN`, or `ORGADMIN`. Run it
 
 ### Set the context
 
-The lab runs in a database and schema that `setup.sql` creates for you. By default these are:
+The lab runs in its own schema, `AI_SIMILARITY`, in the shared `HOL_AI_FUNCTIONS` database that every lab in the series uses. `setup.sql` creates the database if it does not exist, and creates the lab's schema. By default these are:
 
 | Variable | Default | Used in |
 | --- | --- | --- |
 | `lab_warehouse` | Commented out. The lab uses your default warehouse. | `setup.sql`, `lab.sql` |
-| `lab_database` | `HOL_AI_SIMILARITY` | `setup.sql`, `lab.sql`, `teardown.sql` |
-| `lab_schema` | `RECORD_MATCHING` | `setup.sql`, `lab.sql`, `teardown.sql` |
+| `lab_database` | `HOL_AI_FUNCTIONS` | `setup.sql`, `lab.sql`, `teardown.sql` |
+| `lab_schema` | `AI_SIMILARITY` | `setup.sql`, `lab.sql`, `teardown.sql` |
 | `create_lab_database` | `TRUE` | `setup.sql` |
+| `delete_lab_schema` | `FALSE` | `teardown.sql` |
 | `delete_lab_database` | `FALSE` | `teardown.sql` |
 
 If you do not want to use your default warehouse, either set the warehouse manually before you run each file, or uncomment the `SET lab_warehouse` and `USE WAREHOUSE` lines in `setup.sql` and `lab.sql` and assign the warehouse there.
 
-If you want to use an existing database and schema instead, update the three files as follows:
+If you want to use an existing database instead, update the three files as follows:
 
-1. In `setup.sql`, set `lab_database` and `lab_schema` to your existing database and schema, and set `create_lab_database` to `FALSE`.
-2. In `lab.sql`, set `lab_database` and `lab_schema` to the same values.
-3. In `teardown.sql`, set `lab_database` and `lab_schema` to the same values. Leave `delete_lab_database` as `FALSE` unless you explicitly want to delete the lab database.
+1. In `setup.sql`, set `lab_database` to your existing database, and set `create_lab_database` to `FALSE`.
+2. In `lab.sql` and `teardown.sql`, set `lab_database` to the same value.
 
-With `create_lab_database = FALSE`, setup creates the schema if it does not exist. By default, teardown drops only the five lab tables. Change `delete_lab_database` to `TRUE` only when you explicitly want teardown to delete the database named by `lab_database`.
+Setup creates the `AI_SIMILARITY` schema if it does not exist. By default, teardown drops only the five lab tables.
 
 ### Run `setup.sql`
 
@@ -144,7 +140,7 @@ Run the query to count records by decision.
 
 ## Clean up
 
-Run `teardown.sql` with the same `lab_database` and `lab_schema` values you used in `setup.sql`. It drops only the five lab tables by default. Change `delete_lab_database` to `TRUE` only if you explicitly want to delete the database.
+Run `teardown.sql` with the same `lab_database` and `lab_schema` values you used in `setup.sql`. By default it drops only the five lab tables, and keeps the other labs and the shared media. Set `delete_lab_schema` to `TRUE` to delete the `AI_SIMILARITY` schema. Set `delete_lab_database` to `TRUE` only if you want to delete the whole database, including every lab and the shared media.
 
 ## Next steps
 

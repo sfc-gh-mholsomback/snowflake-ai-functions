@@ -1,6 +1,6 @@
 # Snowflake AI Functions Hands-On Labs
 
-A lab series that covers the Snowflake AI functions one at a time. Each lab focuses on a single function, takes about 15 minutes, and runs in your own Snowflake account with synthetic data that the lab generates for you. Labs that work with images, audio, or video use files from the repository's `media/` folder, which you upload to a stage during setup. Every lab is self-contained, so you can run them in any order.
+A lab series that covers the Snowflake AI functions one at a time. Each lab focuses on a single function, takes about 15 minutes, and runs in your own Snowflake account with synthetic data that the lab generates for you. All labs share one database, `HOL_AI_FUNCTIONS`, and each lab has its own schema. Labs that work with images, audio, or video read the files from one shared stage, so you upload the files from the repository's `media/` folder only once. Every lab is self-contained, so you can run them in any order.
 
 ## The lab series
 
@@ -35,7 +35,7 @@ Each lab is one folder with four files:
 | File | Purpose |
 | --- | --- |
 | `lab_instructions.md` | Start here. Explains the lab, the concepts it covers, the privileges you need, and each step |
-| `setup.sql` | Creates the database, schema, and synthetic source data |
+| `setup.sql` | Creates the shared database if needed, the lab's schema, and synthetic source data. Media labs also create the shared media stage if needed. |
 | `lab.sql` | The queries you run, in numbered steps that match the instructions |
 | `teardown.sql` | Removes everything the lab created |
 
@@ -65,7 +65,7 @@ HOLs/
 │   ├── teardown.sql
 │   └── lab_instructions.md
 └── <lab-name>/
-    ├── setup.sql              # Variables, database/schema, synthetic source data
+    ├── setup.sql              # Variables, database and schema, synthetic source data
     ├── lab.sql                # The queries the user runs, in numbered steps
     ├── teardown.sql           # Removes everything the lab created
     └── lab_instructions.md    # Instructions for the user, matching the steps in lab.sql
@@ -74,6 +74,17 @@ HOLs/
 Lab folder names use lowercase kebab-case and start with the function name, for example `ai-similarity-record-matching`.
 
 All media for the labs lives in the root `media/` folder: images in `media/images/`, audio in `media/audio/`, and video in `media/video/`. Lab folders do not contain media files. Record the source, author, and license for every media file in `media/PROVENANCE.md`.
+
+## Shared database and media
+
+All labs run in one database, `HOL_AI_FUNCTIONS`:
+
+| Schema | Contents |
+| --- | --- |
+| One per lab, named for the function, for example `AI_CLASSIFY` | The lab's source data and results |
+| `MEDIA` | One stage, `FILES`, with an `images/`, `audio/`, and `video/` folder that mirror the repository's `media/` folder |
+
+Every lab that uses media creates the `MEDIA` schema and the `FILES` stage if they do not exist, so you can run the labs in any order. The stage uses server-side encryption and a directory table, which AI functions need to read files. Upload each media folder once, by the first lab that needs it. Each lab's instructions include a `LIST` check, so you can skip the upload when the files are already there. Labs refer to the stage as `@media.files`, relative to the lab's database.
 
 ## Non-production use only
 
@@ -92,8 +103,8 @@ Labs must not require elevated administrative roles. Do not use `ACCOUNTADMIN`, 
 
 | Option | Privileges required |
 | --- | --- |
-| Create a database for the lab | `CREATE DATABASE` on the account (the role then owns the database and can create schemas and objects in it) |
-| Use an existing schema | `USAGE` on the database and schema, plus `CREATE TABLE` (and any other object types the lab creates) on the schema |
+| Create the shared database | `CREATE DATABASE` on the account (the role then owns the database and can create schemas and objects in it) |
+| Use an existing database | `USAGE` and `CREATE SCHEMA` on the database, plus `CREATE TABLE` (and any other object types the lab creates) on the lab's schema. Media labs also need `CREATE STAGE` on the `MEDIA` schema if the stage does not exist yet. |
 | Warehouse | `USAGE` on a warehouse |
 | Call AI functions | The privileges that the [Cortex AI Functions documentation](https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql-privileges-and-access) requires: the `USE AI FUNCTIONS` account-level privilege and one of the `SNOWFLAKE.CORTEX_USER` or `SNOWFLAKE.AI_FUNCTIONS_USER` database roles |
 
@@ -103,9 +114,9 @@ An administrator must grant the AI function privileges beforehand, because grant
 
 Every lab follows these rules:
 
-1. **Self-contained.** No external files or data sets. All data is generated in SQL.
-2. **Configurable location.** The target database and schema are set by variables at the top of `setup.sql`.
-3. **Safe cleanup.** `teardown.sql` removes only what the lab created. It never drops a database by default, and never drops a database or schema that existed before the lab unless `delete_lab_database` is explicitly set to `TRUE`.
+1. **Self-contained.** Text data is generated in SQL. Images, audio, and video come only from the repository's `media/` folder, through the shared media stage.
+2. **Configurable location.** The target database and the lab's schema are set by variables at the top of `setup.sql`.
+3. **Safe cleanup.** `teardown.sql` removes only what the lab created. By default it keeps the lab's schema, the other labs, and the shared media. It drops the lab's schema only when `delete_lab_schema` is set to `TRUE`, and the whole database only when `delete_lab_database` is set to `TRUE`.
 4. **Re-runnable.** `setup.sql` can be run more than once without errors.
 5. **No secrets.** Labs never contain credentials, tokens, or account-specific identifiers. Use placeholders.
 6. **Customer-ready.** Each `lab_instructions.md` states what you will learn, prerequisites, estimated time, steps, and cleanup.
@@ -114,36 +125,36 @@ Every lab follows these rules:
 9. **Matching steps.** The numbered steps in `lab_instructions.md` match the numbered steps in `lab.sql`.
 10. **Explains the lab.** Each `lab_instructions.md` has an "About this lab" section that explains the problem and what the lab builds, and a table of the concepts it covers with the step where each appears.
 11. **Generic.** Labs use invented, generic names and scenarios. They do not name customers or partners.
-12. **Context first.** `lab_instructions.md` starts its instructions with a "Set the context" section that lists the default variables and how to use an existing database and schema.
+12. **Context first.** `lab_instructions.md` starts its instructions with a "Set the context" section that lists the default variables and how to use an existing database.
 13. **One function, 15 minutes.** Each lab focuses on one AI function and is sized for about 15 minutes. A lab may use other functions or helper functions where they support the main one.
-14. **Setup is not the lab.** `setup.sql` creates only the database, schema, and source data. The AI function work happens in `lab.sql`.
+14. **Setup is not the lab.** `setup.sql` creates only the database, schemas, shared media stage, and source data. The AI function work happens in `lab.sql`.
 
 ## Standard variables
 
-Each lab's `setup.sql` begins with the same variable block. The defaults use names that make sense for the lab, for example `HOL_AI_SIMILARITY` and `RECORD_MATCHING`:
+Each lab's `setup.sql` begins with the same variable block. The database is shared, and the schema is named for the lab's function, for example `AI_SIMILARITY`:
 
 ```sql
 -- Where the lab objects will live
-SET lab_database = 'HOL_<LAB_NAME>';     -- database to create, or an existing database
-SET lab_schema   = '<LAB_SCHEMA>';       -- schema to create, or an existing schema
+SET lab_database = 'HOL_AI_FUNCTIONS';   -- shared database for all labs, or an existing database
+SET lab_schema   = '<FUNCTION_NAME>';    -- this lab's schema, for example AI_CLASSIFY
 -- To use a warehouse other than your default, uncomment the next line and assign
 -- the warehouse here, or set the warehouse manually before you run this script.
 -- SET lab_warehouse = 'MY_WAREHOUSE';
 
--- TRUE  = create the database and schema for this lab
--- FALSE = use an existing schema
+-- TRUE  = create the database if it does not exist
+-- FALSE = use an existing database
 SET create_lab_database = TRUE;
 ```
 
-`lab.sql` repeats `lab_database` and `lab_schema` in its first step, with the same commented-out `lab_warehouse` line, and `teardown.sql` repeats `lab_database`, `lab_schema`, and a safe-by-default `delete_lab_database` flag. The values must match across the files.
+`lab.sql` repeats `lab_database` and `lab_schema` in its first step, with the same commented-out `lab_warehouse` line. `teardown.sql` repeats `lab_database` and `lab_schema`, plus the safe-by-default `delete_lab_schema` and `delete_lab_database` flags. The values must match across the files.
 
-### Default: create a database and schema just for the lab
+### Default: the shared database
 
-With `create_lab_database = TRUE`, setup creates the database and schema. Teardown drops only the lab objects by default. Set `delete_lab_database = TRUE` in `teardown.sql` only when you explicitly want to delete the lab database.
+With `create_lab_database = TRUE`, setup creates `HOL_AI_FUNCTIONS` if it does not exist, and then the lab's schema. Teardown drops only the lab's objects by default.
 
-### Option: use an existing database and schema
+### Option: use an existing database
 
-Set `create_lab_database = FALSE` in `setup.sql`, and point `lab_database` and `lab_schema` at a location that already exists in `setup.sql`, `lab.sql`, and `teardown.sql`. Setup creates the schema if it does not exist, and teardown drops only the objects the lab created. Leave `delete_lab_database = FALSE` in `teardown.sql` unless you explicitly want to delete the database.
+Set `create_lab_database = FALSE` in `setup.sql`, and set `lab_database` to an existing database in `setup.sql`, `lab.sql`, and `teardown.sql`. Setup creates the lab's schema, and for media labs the `MEDIA` schema and stage, if they do not exist.
 
 Each `lab_instructions.md` starts its instructions with a "Set the context" section that lists the defaults and these changes.
 
@@ -157,7 +168,7 @@ Each `lab_instructions.md` starts its instructions with a "Set the context" sect
 -- 2. Context
 -- USE WAREHOUSE IDENTIFIER($lab_warehouse);   -- uncomment together with lab_warehouse
 
--- 3. Database and schema
+-- 3. Database, schema, and shared media
 SET lab_fqn = $lab_database || '.' || $lab_schema;
 
 EXECUTE IMMEDIATE $$
@@ -166,6 +177,11 @@ BEGIN
     EXECUTE IMMEDIATE 'CREATE DATABASE IF NOT EXISTS ' || $lab_database;
   END IF;
   EXECUTE IMMEDIATE 'CREATE SCHEMA IF NOT EXISTS ' || $lab_fqn;
+
+  -- Media labs only: the shared MEDIA schema and FILES stage
+  EXECUTE IMMEDIATE 'CREATE SCHEMA IF NOT EXISTS ' || $lab_database || '.MEDIA';
+  EXECUTE IMMEDIATE 'CREATE STAGE IF NOT EXISTS ' || $lab_database || '.MEDIA.FILES '
+    || 'DIRECTORY = (ENABLE = TRUE) ENCRYPTION = (TYPE = ''SNOWFLAKE_SSE'')';
 END;
 $$;
 
@@ -176,7 +192,7 @@ USE SCHEMA IDENTIFIER($lab_fqn);
 
 ## Generating data
 
-Labs generate synthetic data with SQL, so text data needs no files. Use `GENERATOR`, `SEQ4()`, and `UNIFORM()` with a fixed seed so results are repeatable. Use a different seed for each column, otherwise columns will be correlated. Small hand-written `INSERT` statements are also fine when the lab depends on specific example records. Labs that need images, audio, or video use files from `media/`; `setup.sql` creates the stage, and the lab instructions explain how to upload the files.
+Labs generate synthetic data with SQL, so text data needs no files. Use `GENERATOR`, `SEQ4()`, and `UNIFORM()` with a fixed seed so results are repeatable. Use a different seed for each column, otherwise columns will be correlated. Small hand-written `INSERT` statements are also fine when the lab depends on specific example records. Labs that need images, audio, or video read them from the shared media stage; see [Shared database and media](#shared-database-and-media).
 
 ```sql
 CREATE OR REPLACE TABLE lab_orders AS
@@ -196,20 +212,21 @@ Guidelines:
 
 ## Teardown
 
-`teardown.sql` uses the same database and schema variables plus a safe-by-default `delete_lab_database` flag:
+`teardown.sql` uses the same database and schema variables plus two safe-by-default flags:
 
-- If `delete_lab_database = TRUE`, it drops the database.
-- If `delete_lab_database = FALSE`, it drops only the objects the lab created in the schema.
+- By default, it drops only the objects the lab created in its schema. The schema, the other labs, and the shared media stay.
+- If `delete_lab_schema = TRUE`, it drops the lab's schema.
+- If `delete_lab_database = TRUE`, it drops the whole database, including every lab and the shared media.
 
 Run it when you finish the lab to avoid ongoing storage and compute cost.
 
 ## Creating a new lab
 
 1. Copy `_template/` to a new folder named for the function and the exercise, for example `ai-classify-ticket-routing`.
-2. Edit the variable block in `setup.sql`.
-3. Add synthetic source data and the objects needed before the lab to `setup.sql`.
+2. Set `lab_schema` in all three SQL files to the function name. Keep `lab_database` as `HOL_AI_FUNCTIONS`.
+3. Add synthetic source data and the objects needed before the lab to `setup.sql`. If the lab uses media, uncomment the shared media lines in `setup.sql`, and refer to files as `@media.files/<folder>/<file>`.
 4. Write the numbered steps and queries that users run in `lab.sql`.
 5. Write the matching instructions in `lab_instructions.md`, with the same step numbers as `lab.sql`.
-6. Add matching cleanup to `teardown.sql`.
+6. Add matching cleanup to `teardown.sql`. Never drop the `MEDIA` schema or stage outside the `delete_lab_database` path.
 7. Run `setup.sql`, `lab.sql`, and `teardown.sql` end to end on a clean account, and run every query in `lab_instructions.md`, before sharing.
 8. Update the status in the series table at the top of this file.

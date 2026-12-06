@@ -2,7 +2,7 @@
 -- Run setup.sql first. Follow lab_instructions.md for the explanation of each step.
 
 -- STEP 1: Set your context (use the same values as setup.sql) ----------------
-SET lab_database = 'MY_DATABASE';
+SET lab_database = 'HOL_AI_FUNCTIONS';
 SET lab_schema = 'MY_LAB_SCHEMA';
 -- To use a warehouse other than your default, uncomment the next line and assign
 -- the warehouse here, or set the warehouse manually before you run this script.

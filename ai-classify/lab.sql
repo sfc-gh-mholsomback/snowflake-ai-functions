@@ -2,8 +2,8 @@
 -- Run setup.sql and upload the images first. Follow lab_instructions.md for the explanation of each step.
 
 -- Set your context (use the same values as setup.sql) -------------------------
-SET lab_database = 'HOL_AI_CLASSIFY';
-SET lab_schema = 'AI_CLASSIFY_LAB';
+SET lab_database = 'HOL_AI_FUNCTIONS';
+SET lab_schema = 'AI_CLASSIFY';
 -- To use a warehouse other than your default, uncomment the next line and assign
 -- the warehouse here, or set the warehouse manually before you run this script.
 -- SET lab_warehouse = 'MY_WAREHOUSE';
@@ -66,7 +66,7 @@ ORDER BY page_id;
 
 -- STEP 4: List the images and their expected labels ---------------------------
 -- Refresh the directory table so it includes the files you uploaded.
-ALTER STAGE images REFRESH;
+ALTER STAGE media.files REFRESH;
 
 CREATE OR REPLACE TABLE image_files AS
 SELECT
@@ -77,7 +77,8 @@ SELECT
         WHEN relative_path ILIKE '%Goldfish%'  THEN 'fish'
         WHEN relative_path ILIKE '%Flower%'    THEN 'flower'
     END AS expected_label
-FROM DIRECTORY(@images);
+FROM DIRECTORY(@media.files)
+WHERE relative_path ILIKE 'images/%';
 
 SELECT * FROM image_files ORDER BY expected_label, relative_path;
 
@@ -88,7 +89,7 @@ SELECT
     relative_path,
     expected_label,
     AI_CLASSIFY(
-        TO_FILE('@images', relative_path),
+        TO_FILE('@media.files', relative_path),
         ['big dog', 'small dog', 'fish', 'flower']
     ):labels[0]::STRING AS predicted_label
 FROM image_files;

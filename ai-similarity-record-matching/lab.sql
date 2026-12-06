@@ -2,8 +2,8 @@
 -- Run setup.sql first. Follow lab_instructions.md for the explanation of each step.
 
 -- STEP 1: Set your context (use the same values as setup.sql) ----------------
-SET lab_database = 'HOL_AI_SIMILARITY';
-SET lab_schema = 'RECORD_MATCHING';
+SET lab_database = 'HOL_AI_FUNCTIONS';
+SET lab_schema = 'AI_SIMILARITY';
 -- To use a warehouse other than your default, uncomment the next line and assign
 -- the warehouse here, or set the warehouse manually before you run this script.
 -- SET lab_warehouse = 'MY_WAREHOUSE';

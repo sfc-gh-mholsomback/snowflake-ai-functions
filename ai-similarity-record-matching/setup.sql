@@ -1,12 +1,12 @@
 -- Lab setup. Edit the variables, then run the whole script.
 
 -- 1. Variables
-SET lab_database = 'HOL_AI_SIMILARITY';  -- database to create, or an existing database
-SET lab_schema = 'RECORD_MATCHING';      -- schema to create, or an existing schema
+SET lab_database = 'HOL_AI_FUNCTIONS';   -- shared database for all labs, or an existing database
+SET lab_schema = 'AI_SIMILARITY';        -- this lab's schema
 -- To use a warehouse other than your default, uncomment the next line and assign
 -- the warehouse here, or set the warehouse manually before you run this script.
 -- SET lab_warehouse = 'MY_WAREHOUSE';
-SET create_lab_database = TRUE;          -- TRUE = create the database and schema; FALSE = use an existing schema
+SET create_lab_database = TRUE;          -- TRUE = create the database if it does not exist; FALSE = use an existing database
 
 -- 2. Context
 -- USE WAREHOUSE IDENTIFIER($lab_warehouse);   -- uncomment together with lab_warehouse above

@@ -2,8 +2,8 @@
 -- Run setup.sql and upload the clips first. Follow lab_instructions.md for the explanation of each step.
 
 -- Set your context (use the same values as setup.sql) -------------------------
-SET lab_database = 'HOL_AI_COMPLETE';
-SET lab_schema = 'AI_COMPLETE_LAB';
+SET lab_database = 'HOL_AI_FUNCTIONS';
+SET lab_schema = 'AI_COMPLETE';
 -- To use a warehouse other than your default, uncomment the next line and assign
 -- the warehouse here, or set the warehouse manually before you run this script.
 -- SET lab_warehouse = 'MY_WAREHOUSE';
@@ -14,8 +14,8 @@ SET lab_fqn = $lab_database || '.' || $lab_schema;
 
 USE SCHEMA IDENTIFIER($lab_fqn);
 
--- Confirm the clips are on the stage
-LIST @clips;
+-- Confirm the clips are on the shared media stage
+LIST @media.files/video/;
 
 
 -- =============================================================================
@@ -46,7 +46,7 @@ SELECT
     AI_COMPLETE(
         'twelvelabs-pegasus-1-5',
         'Identify the watersport shown in this video. Answer JET_SKI, KITEBOARDING, SAILING, SURFING, or WINDSURFING only if the video clearly shows that sport. If it shows a different activity, or you are not sure, answer OTHER.',
-        TO_FILE('@clips', file_name),
+        TO_FILE('@media.files', 'video/' || file_name),
         {},
         {
             'type': 'json',
@@ -88,7 +88,7 @@ SELECT
     AI_COMPLETE(
         'twelvelabs-pegasus-1-5',
         'What is the overall mood of this video? Give one answer for the whole video. Answer HAPPY, SAD, or AFRAID only if the video clearly shows that mood. If it shows a different mood, or you are not sure, answer OTHER.',
-        TO_FILE('@clips', file_name),
+        TO_FILE('@media.files', 'video/' || file_name),
         {},
         {
             'type': 'json',
