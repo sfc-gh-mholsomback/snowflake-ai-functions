@@ -1,7 +1,7 @@
--- Lab: Generate responses from text and media files inputs and get structured decision responses using AI_COMPLETE
+-- Lab: Generate responses from text and media file inputs and get structured decision responses using AI_COMPLETE
 -- Run setup.sql and upload the clips first. Follow lab_instructions.md for the explanation of each step.
 
--- Set your context (use the same values as setup.sql) -------------------------
+-- STEP 1: Set your context (use the same values as setup.sql) ----------------
 SET lab_database = 'HOL_AI_FUNCTIONS';
 SET lab_schema = 'AI_COMPLETE';
 -- To use a warehouse other than your default, uncomment the next line and assign
@@ -22,7 +22,7 @@ LIST @media.files/video/;
 -- EXERCISE 1: TEXT INPUT
 -- =============================================================================
 
--- STEP 1: Describe each watersport --------------------------------------------
+-- STEP 2: Describe each watersport --------------------------------------------
 SELECT
     sport_name,
     AI_COMPLETE(
@@ -38,7 +38,7 @@ ORDER BY sport_name;
 -- EXERCISE 2: MEDIA FILE INPUT
 -- =============================================================================
 
--- STEP 2: Identify the sport in each clip -------------------------------------
+-- STEP 3: Identify the sport in each clip -------------------------------------
 CREATE OR REPLACE TABLE sport_predictions AS
 SELECT
     file_name,
@@ -70,7 +70,7 @@ FROM sport_predictions
 ORDER BY file_name;
 
 
--- STEP 3: Compare sport predictions with labels -------------------------------
+-- STEP 4: Compare sport predictions with labels -------------------------------
 SELECT
     file_name,
     sport_label,
@@ -80,7 +80,7 @@ FROM sport_predictions
 ORDER BY sport_label;
 
 
--- STEP 4: Identify the mood of each clip --------------------------------------
+-- STEP 5: Identify the mood of each clip --------------------------------------
 CREATE OR REPLACE TABLE mood_predictions AS
 SELECT
     file_name,
@@ -112,7 +112,7 @@ FROM mood_predictions
 ORDER BY file_name;
 
 
--- STEP 5: Compare mood predictions with search terms --------------------------
+-- STEP 6: Compare mood predictions with search terms --------------------------
 SELECT
     file_name,
     search_term,
@@ -126,7 +126,7 @@ ORDER BY search_term;
 -- EXERCISE 3: STRUCTURED DECISIONS
 -- =============================================================================
 
--- STEP 6: Assess each complaint -----------------------------------------------
+-- STEP 7: Assess each complaint -----------------------------------------------
 -- One call answers three typed questions: a choice, a score, and a true-or-false probability.
 CREATE OR REPLACE TABLE complaint_assessments AS
 SELECT
@@ -172,7 +172,7 @@ FROM complaint_assessments
 ORDER BY complaint_id;
 
 
--- STEP 7: Route each complaint ------------------------------------------------
+-- STEP 8: Route each complaint ------------------------------------------------
 SELECT
     complaint_id,
     complaint_text,

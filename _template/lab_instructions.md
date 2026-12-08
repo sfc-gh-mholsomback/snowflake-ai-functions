@@ -34,7 +34,8 @@ Reference: [<Feature or function name>](<link to the Snowflake documentation pag
 ## Prerequisites
 
 - A Snowflake account for non-production use
-- <Any required feature enablement or database role, and who must grant it>
+- Access to Cortex AI Functions for the role you run the lab with: the `USE AI FUNCTIONS` account privilege, which is granted to `PUBLIC` by default, and the `SNOWFLAKE.CORTEX_USER` or `SNOWFLAKE.AI_FUNCTIONS_USER` database role. An administrator must grant these beforehand, because granting them requires a higher privilege than the lab uses. See [Privileges and model access for Cortex AI Functions](https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql-privileges-and-access).
+- <Any other required feature enablement, and who must grant it>
 - A warehouse you can use. The lab uses your default warehouse unless you assign one.
 
 ## Required privileges
@@ -44,6 +45,7 @@ This lab does not require `ACCOUNTADMIN`, `SECURITYADMIN`, or `ORGADMIN`. Run it
 - `CREATE DATABASE` on the account (only if you set `create_lab_database = TRUE`), or `USAGE` and `CREATE SCHEMA` on the existing database
 - `CREATE TABLE` on the lab's schema (list every other object type this lab creates)
 - `USAGE` on a warehouse
+- `USE AI FUNCTIONS` on the account, and the `SNOWFLAKE.CORTEX_USER` or `SNOWFLAKE.AI_FUNCTIONS_USER` database role, for calling `<FUNCTION_NAME>`
 - <Any additional privilege, and why it is needed>
 
 ## Estimated time
@@ -76,13 +78,13 @@ Setup creates the lab's schema if it does not exist. By default, teardown drops 
 
 ### Run `setup.sql`
 
-Run the whole script in a Snowsight worksheet, or with SnowSQL:
+Run the whole script in a Snowsight worksheet, or with the Snowflake CLI:
 
 ```bash
-snowsql -c <connection> -f setup.sql
+snow sql -c <connection> -f setup.sql
 ```
 
-<Describe what setup.sql creates. It should create only the source data and objects required before the lab passes run.>
+<Describe what setup.sql creates. It should create only the source data and objects required before the lab steps run.>
 
 <!-- For labs that use images, audio, or video, add this section. -->
 ### Upload the shared media

@@ -1,7 +1,7 @@
 -- Lab: Classify text and images with AI_CLASSIFY
 -- Run setup.sql and upload the images first. Follow lab_instructions.md for the explanation of each step.
 
--- Set your context (use the same values as setup.sql) -------------------------
+-- STEP 1: Set your context (use the same values as setup.sql) ----------------
 SET lab_database = 'HOL_AI_FUNCTIONS';
 SET lab_schema = 'AI_CLASSIFY';
 -- To use a warehouse other than your default, uncomment the next line and assign
@@ -19,11 +19,11 @@ USE SCHEMA IDENTIFIER($lab_fqn);
 -- EXERCISE 1: CLASSIFY TEXT
 -- =============================================================================
 
--- STEP 1: Look at the page snippets -------------------------------------------
+-- STEP 2: Look at the page snippets -------------------------------------------
 SELECT * FROM page_snippets ORDER BY page_id;
 
 
--- STEP 2: Classify each page into one category --------------------------------
+-- STEP 3: Classify each page into one category --------------------------------
 SELECT
     page_id,
     page_text,
@@ -37,7 +37,7 @@ FROM page_snippets
 ORDER BY page_id;
 
 
--- STEP 3: Allow more than one category per page -------------------------------
+-- STEP 4: Allow more than one category per page -------------------------------
 -- A task description and label descriptions give the model more context.
 SELECT
     page_id,
@@ -64,7 +64,7 @@ ORDER BY page_id;
 -- EXERCISE 2: CLASSIFY IMAGES
 -- =============================================================================
 
--- STEP 4: List the images and their expected labels ---------------------------
+-- STEP 5: List the images and their expected labels ---------------------------
 -- Refresh the directory table so it includes the files you uploaded.
 ALTER STAGE media.files REFRESH;
 
@@ -83,7 +83,7 @@ WHERE relative_path ILIKE 'images/%';
 SELECT * FROM image_files ORDER BY expected_label, relative_path;
 
 
--- STEP 5: Classify each image -------------------------------------------------
+-- STEP 6: Classify each image -------------------------------------------------
 CREATE OR REPLACE TABLE image_classifications AS
 SELECT
     relative_path,
@@ -103,7 +103,7 @@ FROM image_classifications
 ORDER BY expected_label, relative_path;
 
 
--- STEP 6: Summarize the image results -----------------------------------------
+-- STEP 7: Summarize the image results -----------------------------------------
 SELECT
     expected_label,
     COUNT(*)                                          AS images,

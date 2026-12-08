@@ -44,7 +44,7 @@ Each first-party record then gets a decision based on its score: accept the matc
 ## Prerequisites
 
 - A Snowflake account for non-production use
-- The `SNOWFLAKE.CORTEX_USER` database role granted to the role you run the lab with. An administrator must grant this beforehand, because granting it requires a higher privilege than the lab uses.
+- Access to Cortex AI Functions for the role you run the lab with: the `USE AI FUNCTIONS` account privilege, which is granted to `PUBLIC` by default, and the `SNOWFLAKE.CORTEX_USER` or `SNOWFLAKE.AI_FUNCTIONS_USER` database role. An administrator must grant these beforehand, because granting them requires a higher privilege than the lab uses. See [Privileges and model access for Cortex AI Functions](https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql-privileges-and-access).
 - A warehouse you can use (`X-SMALL` is enough). The lab uses your default warehouse unless you assign one.
 
 ## Required privileges
@@ -54,7 +54,7 @@ This lab does not require `ACCOUNTADMIN`, `SECURITYADMIN`, or `ORGADMIN`. Run it
 - `CREATE DATABASE` on the account (only if you set `create_lab_database = TRUE`), or `USAGE` and `CREATE SCHEMA` on the existing database
 - `CREATE TABLE` on the lab's schema
 - `USAGE` on a warehouse
-- `SNOWFLAKE.CORTEX_USER` database role, for calling `AI_SIMILARITY`
+- `USE AI FUNCTIONS` on the account, and the `SNOWFLAKE.CORTEX_USER` or `SNOWFLAKE.AI_FUNCTIONS_USER` database role, for calling `AI_SIMILARITY`
 
 ## Estimated time
 
@@ -86,10 +86,10 @@ Setup creates the `AI_SIMILARITY` schema if it does not exist. By default, teard
 
 ### Run `setup.sql`
 
-Run the whole script in a Snowsight worksheet, or with SnowSQL:
+Run the whole script in a Snowsight worksheet, or with the Snowflake CLI:
 
 ```bash
-snowsql -c <connection> -f setup.sql
+snow sql -c <connection> -f setup.sql
 ```
 
 It creates two source tables with synthetic first-party and third-party data. The matching result tables are created as you run the passes in `lab.sql`.
@@ -108,13 +108,13 @@ Run the two queries and compare the records. They describe the same people with 
 
 Run the query. The score is a cosine similarity between embeddings, from -1 to 1. Variants of the same entity score high, and unrelated records score low.
 
-### Step 4: Review the pass 1 matches
+### Step 4: Run pass 1, deterministic match on hashed email
 
-Run the query. `setup.sql` normalized each email with `LOWER(TRIM(...))` and compared `SHA2` hashes, so the raw address is never used as the join key. Matches here are kept with a score of 1.0.
+Run the step. It creates `lab_pass1_email_matches` by normalizing each email with `LOWER(TRIM(...))` and comparing `SHA2` hashes, so the raw address is never used as the join key. The second query shows the matches, which are kept with a score of 1.0.
 
-### Step 5: Review the pass 2 candidates
+### Step 5: Run pass 2, AI_SIMILARITY for remaining records
 
-Run the query. Each first-party record not matched in pass 1 was compared to every profile not matched in pass 1, on name, company, and city. Only the best-scoring profile is kept for each first-party record.
+Run the step. It creates `lab_pass2_ai_candidates` by comparing each first-party record not matched in pass 1 with every profile not matched in pass 1, on name, company, and city. Only the best-scoring profile is kept for each first-party record. The second query shows the candidates.
 
 ### Step 6: Review the decisions
 
