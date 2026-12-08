@@ -11,7 +11,7 @@ Each lab teaches one AI function through a short, realistic exercise. The functi
 | [`AI_SIMILARITY`](https://docs.snowflake.com/en/sql-reference/functions/ai_similarity) | Calculates the embedding similarity between two inputs | [`ai-similarity-record-matching`](ai-similarity-record-matching/lab_instructions.md) | Available |
 | [`AI_COMPLETE`](https://docs.snowflake.com/en/sql-reference/functions/ai_complete) | Generates a completion for a text string or image using a selected LLM | [`ai-complete`](ai-complete/lab_instructions.md) | Available |
 | [`AI_CLASSIFY`](https://docs.snowflake.com/en/sql-reference/functions/ai_classify) | Classifies text or images into user-defined categories | [`ai-classify`](ai-classify/lab_instructions.md) | Available |
-| [`AI_FILTER`](https://docs.snowflake.com/en/sql-reference/functions/ai_filter) | Returns True or False for a text or image input, so you can filter in `SELECT`, `WHERE`, or `JOIN ... ON` | | Planned |
+| [`AI_FILTER`](https://docs.snowflake.com/en/sql-reference/functions/ai_filter) | Returns True or False for a text or image input, so you can filter in `SELECT`, `WHERE`, or `JOIN ... ON` | [`ai-filter`](ai-filter/lab_instructions.md) | Available |
 | [`AI_AGG`](https://docs.snowflake.com/en/sql-reference/functions/ai_agg) | Aggregates a text column and returns insights across rows from a prompt | | Planned |
 | [`AI_EMBED`](https://docs.snowflake.com/en/sql-reference/functions/ai_embed) | Generates an embedding vector for text or an image | | Planned |
 | [`AI_MULTI_EMBED`](https://docs.snowflake.com/en/sql-reference/functions/ai_multi_embed) | Creates multimodal embeddings from text, images, audio, or video | | Planned |
